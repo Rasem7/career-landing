@@ -1055,17 +1055,25 @@ footer {
 /* ════════════════════════════════════════════
    RESPONSIVE
    ════════════════════════════════════════════ */
+
+/* ── TABLET (≤ 900px) ── */
 @media (max-width: 900px) {
+  /* Navbar */
+  .nav-links  { display: none; }
+  .hamburger  { display: flex; }
+  .nav-cta    { display: none; }  /* hide WA button in nav on tablet, shown in mobile menu */
+
+  /* Hero */
   .hero {
     flex-direction: column;
     text-align: center;
     gap: 3rem;
   }
-
   .hero p { margin: 0 auto 2.5rem; }
   .hero-actions { justify-content: center; }
   .hero-floating-card { display: none; }
 
+  /* Grids */
   .why-grid,
   .faq-grid,
   .contact-grid {
@@ -1076,12 +1084,174 @@ footer {
   .footer-grid { grid-template-columns: 1fr 1fr; }
 
   .testimonial-card { flex: 0 0 calc(100% - 0rem); }
-
-  .nav-links  { display: none; }
-  .hamburger  { display: flex; }
 }
 
+/* ── MOBILE (≤ 600px) ── */
 @media (max-width: 600px) {
-  section { padding: 70px 5%; }
-  .footer-grid { grid-template-columns: 1fr; }
+  section { padding: 60px 5%; }
+
+  /* ── Navbar mobile ── */
+  nav {
+    padding: 0 4%;
+    height: 64px;
+  }
+
+  .nav-logo img { height: 44px; }
+
+  .nav-logo-text { font-size: 1.1rem; }
+
+  /* Mobile menu panel */
+  .nav-links.open {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: white;
+    padding: 2rem 6%;
+    gap: 0;
+    z-index: 998;
+    overflow-y: auto;
+    border-top: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .nav-links.open li {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open li a {
+    display: block;
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* WhatsApp CTA inside mobile menu */
+  .nav-links.open .mobile-cta {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 1.5rem;
+    background: #25D366;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+  }
+
+  .nav-links.open .mobile-cta svg {
+    width: 20px; height: 20px;
+  }
+
+  /* Hamburger → X animation */
+  .hamburger.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ── Hero buttons ── */
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+    padding: 15px 24px;
+    font-size: 1rem;
+  }
+
+  /* ── Hero mockup ── */
+  .hero-mockup {
+    width: 100%;
+    padding: 1.5rem;
+  }
+
+  /* ── Section buttons / links ── */
+  .service-link {
+    font-size: 0.9rem !important;
+  }
+
+  /* ── Contact Form ── */
+  .contact-form {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 14px 14px;
+    font-size: 1rem;   /* prevents iOS zoom on focus */
+    border-radius: var(--radius-sm);
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+  }
+
+  .form-group textarea {
+    min-height: 100px;
+  }
+
+  .form-submit {
+    padding: 16px;
+    font-size: 1rem;
+    border-radius: 50px;
+    gap: 10px;
+  }
+
+  /* ── Contact info ── */
+  .contact-detail {
+    font-size: 0.85rem;
+  }
+
+  /* ── Footer ── */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* ── FAQ ── */
+  .faq-question {
+    font-size: 0.9rem;
+    padding: 1rem 1.2rem;
+  }
+
+  /* ── Stat numbers ── */
+  .stat-number {
+    font-size: 2.2rem;
+  }
+
+  /* ── WhatsApp FAB ── */
+  .whatsapp-fab {
+    bottom: 20px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+  }
 }

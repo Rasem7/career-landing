@@ -9,27 +9,31 @@ window.addEventListener('scroll', () => {
 
 /* ── MOBILE MENU ── */
 function toggleMenu() {
-  const links = document.querySelector('.nav-links');
-  const isOpen = links.style.display === 'flex';
+  const links     = document.querySelector('.nav-links');
+  const hamburger = document.querySelector('.hamburger');
+  const isOpen    = links.classList.contains('open');
 
   if (isOpen) {
-    links.style.display = 'none';
+    links.classList.remove('open');
+    hamburger.classList.remove('active');
+    document.body.style.overflow = '';
   } else {
-    links.style.display = 'flex';
-    Object.assign(links.style, {
-      flexDirection:  'column',
-      position:       'absolute',
-      top:            '72px',
-      left:           '0',
-      right:          '0',
-      background:     'white',
-      padding:        '1rem 5%',
-      borderBottom:   '1px solid rgba(80,52,89,0.12)',
-      boxShadow:      '0 8px 32px rgba(80,52,89,0.12)',
-      zIndex:         '999',
-    });
+    links.classList.add('open');
+    hamburger.classList.add('active');
+    document.body.style.overflow = 'hidden'; /* prevent scroll behind menu */
   }
 }
+
+/* Close menu when a nav link is clicked */
+document.querySelectorAll('.nav-links a').forEach((link) => {
+  link.addEventListener('click', () => {
+    const links     = document.querySelector('.nav-links');
+    const hamburger = document.querySelector('.hamburger');
+    links.classList.remove('open');
+    hamburger.classList.remove('active');
+    document.body.style.overflow = '';
+  });
+});
 
 /* ── SCROLL REVEAL ── */
 const revealEls = document.querySelectorAll('.reveal');
