@@ -61,7 +61,8 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  min-height: 72px;
+  height: auto;
   background: rgba(255,255,255,0.92);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
@@ -77,7 +78,7 @@ nav.scrolled { box-shadow: var(--shadow-sm); }
   text-decoration: none;
 }
 
-.nav-logo img { height: 56px; }
+.nav-logo img { height: clamp(36px, 6vw, 48px); max-height: 52px; }
 
 .nav-logo-text {
   font-family: 'Playfair Display', serif;
@@ -1059,9 +1060,14 @@ footer {
 /* ── TABLET (≤ 900px) ── */
 @media (max-width: 900px) {
   /* Navbar */
+  nav {
+    min-height: 72px;
+    height: auto;
+    padding: 0 5%;
+  }
   .nav-links  { display: none; }
   .hamburger  { display: flex; }
-  .nav-cta    { display: none; }  /* hide WA button in nav on tablet, shown in mobile menu */
+  .nav-cta    { display: none; }  /* hidden in nav, shown inside mobile menu */
 
   /* Hero */
   .hero {
@@ -1090,22 +1096,28 @@ footer {
 @media (max-width: 600px) {
   section { padding: 60px 5%; }
 
+  /* Hero needs extra top padding to clear fixed navbar */
+  .hero { padding-top: 100px; }
+
   /* ── Navbar mobile ── */
   nav {
     padding: 0 4%;
-    height: 64px;
+    min-height: 72px;
+    height: auto;
+    background: #ffffff;
+    backdrop-filter: none;
   }
 
-  .nav-logo img { height: 44px; }
+  .nav-logo img { height: 40px; }
 
-  .nav-logo-text { font-size: 1.1rem; }
+  .nav-logo-text { font-size: 1rem; }
 
   /* Mobile menu panel */
   .nav-links.open {
     display: flex !important;
     flex-direction: column;
     position: fixed;
-    top: 64px;
+    top: 72px;             /* matches nav height */
     left: 0;
     right: 0;
     bottom: 0;
